@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftCipher Timetable Response</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../assets/js/timetable-response.js"></script>
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell" style="display:grid;gap:1.25rem;max-width:960px;">
+    <section class="topbar glass" style="display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <div>
+        <div class="logo-row"><img src="../assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></div>
+        <div class="subtle" style="margin-top:.5rem;">Teacher timetable response form</div>
+      </div>
+      <button class="btn btn-secondary" data-theme-toggle type="button"></button>
+    </section>
+
+    <section class="panel glass" style="display:grid;gap:1rem;">
+      <div class="badge">Share timetable details</div>
+      <h1 style="margin:0;" data-response-title>Loading timetable request…</h1>
+      <p class="section-copy" style="margin:0;" data-response-copy>Please wait while SwiftCipher prepares the response form.</p>
+      <div data-response-status class="notice hidden"></div>
+    </section>
+
+    <form id="timetable-response-form" class="panel glass" style="display:grid;gap:1rem;">
+      <input class="input" name="teacher_name" placeholder="Teacher name" required />
+      <textarea class="textarea" name="subjects" placeholder="Subject(s) you teach — comma separated" required></textarea>
+      <textarea class="textarea" name="classes" placeholder="Classes you teach — comma separated" required></textarea>
+      <div class="panel" style="padding:1rem;display:grid;gap:1rem;">
+        <div>
+          <strong>Available days</strong>
+          <p class="subtle" style="margin:.35rem 0 0;">Select every school day you are available to teach.</p>
+        </div>
+        <div class="availability-grid" data-day-options></div>
+      </div>
+      <div class="panel" style="padding:1rem;display:grid;gap:1rem;">
+        <div>
+          <strong>Available periods</strong>
+          <p class="subtle" style="margin:.35rem 0 0;">Select the periods that usually work for you.</p>
+        </div>
+        <div class="availability-grid" data-period-options></div>
+      </div>
+      <textarea class="textarea" name="constraints_notes" placeholder="Constraints or preferences — for example: not available Friday afternoon"></textarea>
+      <button class="btn btn-primary" type="submit">Submit timetable details</button>
+    </form>
+
+    <section class="panel glass hidden" data-success-panel>
+      <div class="badge">Response received</div>
+      <h2 style="margin:.65rem 0 0;">Thank you.</h2>
+      <p class="section-copy" style="margin:.65rem 0 0;">Your timetable details have been sent successfully. Your school can now use this information while building the final timetable.</p>
+    </section>
+  </div>
+</body>
+</html>

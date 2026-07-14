@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftCipher Timetables</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../assets/js/timetables.js"></script>
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell app-layout">
+    <aside class="sidebar glass sidebar-sticky">
+      <div class="logo-row"><img src="../assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></div>
+      <nav style="margin-top:1.5rem;display:grid;gap:.45rem;">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="lesson-plans.html">AI Lesson Plans</a>
+        <a class="active" href="timetables.html">AI Timetables</a>
+        <a href="videos.html">AI Video</a>
+        <a href="audios.html">AI Audio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+      <div class="card" style="margin-top:1rem;"><div class="subtle">Current Plan</div><strong data-plan-banner>Free Plan</strong></div>
+      <button class="btn btn-secondary" data-theme-toggle type="button" style="margin-top:1rem;"></button>
+    </aside>
+    <main style="display:grid;gap:1.25rem;">
+      <section class="topbar glass">
+        <div class="badge">AI School Timetable Generator</div>
+        <h1 style="font-size:2rem;margin:.65rem 0;">Generate clash-aware school timetables and collect teacher input in one workflow.</h1>
+        <p class="section-copy" style="margin:0;max-width:860px;">Build your timetable, share a response link with staff, receive availability and constraints in real time, then prefill the generator before you publish the final version.</p>
+        <div data-free-limit class="notice hidden" style="margin-top:1rem;">Your free plan has ended. Upgrade to Premium to continue generating unlimited Lesson Plans and Timetables.</div>
+      </section>
+      <section class="generator-grid">
+        <form id="timetable-form" class="panel glass" style="display:grid;gap:1rem;">
+          <input class="input" name="school_name" placeholder="School Name" required />
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+            <input class="input" name="session_name" placeholder="Session" required />
+            <input class="input" name="term" placeholder="Term" required />
+            <input class="input" name="break_time" placeholder="Break Time" required />
+            <input class="input" name="assembly_time" placeholder="Assembly" required />
+            <input class="input" name="closing_time" placeholder="Closing Time" required />
+          </div>
+          <textarea class="textarea" name="classes" placeholder="Classes — comma separated" required></textarea>
+          <textarea class="textarea" name="teachers" placeholder="Teachers — comma separated" required></textarea>
+          <textarea class="textarea" name="subjects" placeholder="Subjects — comma separated" required></textarea>
+          <textarea class="textarea" id="school-days" name="school_days" placeholder="School Days — comma separated" required></textarea>
+          <textarea class="textarea" id="periods" name="periods" placeholder="Periods — comma separated" required></textarea>
+          <textarea class="textarea" id="teacher-availability" name="teacher_availability" placeholder="Teacher availability summary — optional"></textarea>
+          <textarea class="textarea" id="constraint-preferences" name="constraint_preferences" placeholder="Teacher constraints and preferences — optional"></textarea>
+          <button class="btn btn-primary" type="submit">Generate Timetable</button>
+        </form>
+        <section class="panel glass" style="display:grid;gap:1rem;">
+          <div>
+            <h3 style="margin:0 0 .35rem;">Recent Projects</h3>
+            <p class="subtle" style="margin:0;">Open a timetable to edit the grid, manage teacher response links, and reuse collected data.</p>
+          </div>
+          <div data-project-list style="display:grid;gap:1rem;"></div>
+        </section>
+      </section>
+
+      <section class="panel glass" id="project-collaboration-panel" style="display:grid;gap:1rem;">
+        <div class="project-toolbar">
+          <div>
+            <div class="badge">Teacher data collection</div>
+            <h2 style="margin:.6rem 0 0;" data-selected-project-name>Select a timetable project</h2>
+            <p class="subtle" data-selected-project-meta style="margin:.35rem 0 0;">Choose a project from Recent Projects to manage its shareable response link and live submissions.</p>
+          </div>
+          <div class="status-badge" data-link-status-badge>Waiting for selection</div>
+        </div>
+        <div class="share-link-shell hidden" data-share-link-shell>
+          <div class="share-link-row">
+            <input class="input" id="share-link-display" readonly placeholder="Generate a shareable link to invite teachers." />
+            <button class="btn btn-secondary" id="copy-share-link" type="button">Copy Link</button>
+          </div>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="generate-share-link" type="button">Generate Shareable Link</button>
+            <button class="btn btn-secondary" id="toggle-share-link" type="button">Open Submissions</button>
+            <button class="btn btn-secondary" id="prefill-from-submissions" type="button">Use This Data to Prefill</button>
+          </div>
+          <div class="notice" style="margin:0;">Teachers can open the link without logging in, submit their own classes, subjects, availability and constraints, and their responses will appear here automatically.</div>
+        </div>
+        <div data-collaboration-empty class="card empty-state">
+          <img src="../assets/img/illustrations/empty-timetable.svg" alt="" width="160" height="134" style="max-width:160px;" />
+          <h4>No project selected yet</h4>
+          <p class="subtle">Pick or create a timetable project to get started.</p>
+        </div>
+        <div data-submissions-shell class="hidden" style="display:grid;gap:1rem;">
+          <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;">
+            <h3 style="margin:0;">Live teacher responses</h3>
+            <div class="subtle" data-submissions-count>0 submissions</div>
+          </div>
+          <div data-submissions-list class="submission-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="timetable-modal">
+    <div class="modal-card glass" style="width:min(100%,1280px);display:grid;gap:1rem;">
+      <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;">
+        <h3 style="margin:0;">Timetable Editor</h3>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <select class="select" id="timetable-export-format" style="max-width:220px;"><option value="pdf">Export PDF</option><option value="docx">Export DOCX</option><option value="xlsx">Export Excel</option><option value="csv">Export CSV</option></select>
+          <button class="btn btn-secondary" id="request-timetable-export" type="button">Generate Export</button>
+          <button class="btn btn-secondary" id="close-timetable-modal" type="button">Close</button>
+        </div>
+      </div>
+      <div class="notice">Drag entries between cells to rebalance schedules. Click any cell to edit subject, teacher or class assignment.</div>
+      <div class="table-wrap"><div class="timetable-grid" id="timetable-grid"></div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="cell-modal">
+    <div class="modal-card glass" style="width:min(100%,520px);display:grid;gap:1rem;">
+      <h3 style="margin:0;">Edit Cell</h3>
+      <input type="hidden" id="cell-key" />
+      <input class="input" id="cell-subject" placeholder="Subject" />
+      <input class="input" id="cell-teacher" placeholder="Teacher" />
+      <input class="input" id="cell-class" placeholder="Class" />
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="save-cell" type="button">Save Cell</button>
+        <button class="btn btn-secondary" id="close-cell-modal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

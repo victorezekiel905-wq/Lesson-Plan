@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftCipher AI Video Generation</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../assets/js/videos.js"></script>
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell app-layout">
+    <aside class="sidebar glass sidebar-sticky">
+      <div class="logo-row"><img src="../assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></div>
+      <nav style="margin-top:1.5rem;display:grid;gap:.45rem;">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="lesson-plans.html">AI Lesson Plans</a>
+        <a href="timetables.html">AI Timetables</a>
+        <a class="active" href="videos.html">AI Video</a>
+        <a href="audios.html">AI Audio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="settings.html">Settings</a>
+        <a href="admin.html" data-admin-link class="hidden">Super Admin</a>
+      </nav>
+      <div class="card" style="margin-top:1rem;"><div class="subtle">Current Plan</div><strong data-plan-banner>Free Plan</strong></div>
+      <button class="btn btn-secondary" data-theme-toggle type="button" style="margin-top:1rem;"></button>
+    </aside>
+    <main style="display:grid;gap:1.25rem;">
+      <section class="topbar glass">
+        <div class="badge">AI Video Generation</div>
+        <h1 style="font-size:2rem;margin:.65rem 0;">Turn a prompt into a classroom-ready video.</h1>
+        <div data-free-limit class="notice hidden">You've used your free AI video generation. Upgrade your plan to continue creating premium videos.</div>
+        <div data-cooldown-banner class="notice hidden" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <span>Generation limit reached. Please wait until your cooldown expires.</span>
+          <span class="cooldown-timer" data-cooldown-timer>—</span>
+        </div>
+      </section>
+
+      <section class="generator-grid">
+        <form id="video-generation-form" class="panel glass" style="display:grid;gap:1rem;">
+          <h3>New Video</h3>
+          <textarea class="textarea" name="prompt" placeholder="Describe the video you want to generate…" required></textarea>
+          <textarea class="textarea" name="negative_prompt" placeholder="Negative prompt (optional) — things to avoid"></textarea>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;">
+            <select class="select" name="video_style">
+              <option value="cinematic">Cinematic</option>
+              <option value="animated">Animated</option>
+              <option value="documentary">Documentary</option>
+              <option value="whiteboard">Whiteboard / Explainer</option>
+              <option value="realistic">Realistic</option>
+            </select>
+            <select class="select" name="aspect_ratio">
+              <option value="16:9">16:9 (Widescreen)</option>
+              <option value="9:16">9:16 (Vertical)</option>
+              <option value="1:1">1:1 (Square)</option>
+              <option value="4:3">4:3 (Classic)</option>
+            </select>
+            <select class="select" name="resolution">
+              <option value="720p">720p</option>
+              <option value="1080p" selected>1080p</option>
+              <option value="4k">4K</option>
+            </select>
+            <input class="input" name="duration_seconds" type="number" min="1" max="300" value="15" placeholder="Duration (seconds)" required />
+            <input class="input" name="frame_rate" type="number" min="12" max="60" value="24" placeholder="Frame rate" />
+            <input class="input" name="seed" type="number" placeholder="Seed (optional)" />
+          </div>
+          <button class="btn btn-primary" type="submit" id="generate-video-button">Generate Video</button>
+        </form>
+
+        <div style="display:grid;gap:1.25rem;">
+          <div class="panel glass" data-active-generation-panel style="display:none;">
+            <h3>Generation Progress</h3>
+            <div style="display:grid;gap:.6rem;margin-top:.5rem;">
+              <div style="display:flex;justify-content:space-between;">
+                <span class="status-badge" data-generation-stage>Queued</span>
+                <span class="subtle" data-generation-eta></span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" data-generation-progress-fill style="width:0%;"></div></div>
+              <div class="subtle" data-generation-progress-label>0%</div>
+            </div>
+          </div>
+          <div class="panel glass">
+            <h3>Preview</h3>
+            <div data-preview-shell>
+              <div class="empty-state" style="text-align:center;">
+                <div class="empty-state-art" style="margin:0 auto;">🎬</div>
+                <h4>No video yet</h4>
+                <p class="subtle">Generate a video to see the preview here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <h3>Generation History</h3>
+          <div class="subtle" data-history-usage>—</div>
+        </div>
+        <div class="video-card-grid" data-video-history style="margin-top:1rem;"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="video-modal">
+    <div class="modal-card glass" style="width:min(100%,720px);display:grid;gap:1rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>Video Details</h3>
+        <button class="btn btn-secondary" id="close-video-modal" type="button">Close</button>
+      </div>
+      <div data-video-modal-body></div>
+    </div>
+  </div>
+</body>
+</html>

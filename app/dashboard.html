@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftCipher Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="../assets/js/dashboard.js"></script>
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell app-layout">
+    <aside class="sidebar glass sidebar-sticky">
+      <div class="logo-row"><img src="../assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></div>
+      <nav style="margin-top:1.5rem;display:grid;gap:.45rem;">
+        <a class="active" href="dashboard.html">Dashboard</a>
+        <a href="lesson-plans.html">AI Lesson Plans</a>
+        <a href="timetables.html">AI Timetables</a>
+        <a href="videos.html">AI Video</a>
+        <a href="audios.html">AI Audio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="settings.html">Settings</a>
+        <a href="admin.html" data-admin-link class="hidden">Super Admin</a>
+      </nav>
+      <div class="card" style="margin-top:1.25rem;">
+        <div class="subtle">Signed in as</div>
+        <strong data-user-email>—</strong>
+      </div>
+      <div style="display:grid;gap:.75rem;margin-top:1rem;">
+        <button class="btn btn-secondary" data-theme-toggle type="button"></button>
+        <button class="btn btn-danger" data-signout type="button">Logout</button>
+      </div>
+    </aside>
+    <main style="display:grid;gap:1.25rem;">
+      <section class="topbar glass">
+        <div data-config-warning class="notice hidden" style="margin-bottom:1rem;">Get in Touch with Our Team — admin@swiftcipher.org</div>
+        <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;">
+          <div>
+            <div class="badge">Premium SaaS Dashboard</div>
+            <h1 style="margin:.6rem 0 0;font-size:var(--fs-h1);" data-user-greeting>Welcome back</h1>
+          </div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="lesson-plans.html">Generate Lesson Plan</a>
+            <a class="btn btn-secondary" href="timetables.html">Generate Timetable</a>
+            <a class="btn btn-secondary" href="videos.html">Generate Video</a>
+            <a class="btn btn-secondary" href="audios.html">Generate Audio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="panel glass"><div class="metric-number" data-plan>Free</div><div class="metric-label">Subscription Plan</div></div>
+        <div class="panel glass"><div class="metric-number" data-expiry>—</div><div class="metric-label">Expiry Date</div></div>
+        <div class="panel glass"><div class="metric-number" data-credits>0</div><div class="metric-label">Remaining Free Credits</div></div>
+        <div class="panel glass"><div class="metric-number" data-lesson-count>0</div><div class="metric-label">Lesson Plans Generated</div></div>
+        <div class="panel glass"><div class="metric-number" data-timetable-count>0</div><div class="metric-label">Timetables Generated</div></div>
+        <div class="panel glass"><div class="metric-number" data-video-count>0</div><div class="metric-label">Videos Generated</div></div>
+        <div class="panel glass"><div class="metric-number" data-audio-count>0</div><div class="metric-label">Audios Generated</div></div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="panel glass"><div class="metric-number" data-video-cooldown-status>Available</div><div class="metric-label">Video Cooldown Status</div></div>
+        <div class="panel glass"><div class="metric-number" data-video-downloads-count>0</div><div class="metric-label">Recent Downloads</div></div>
+        <div class="panel glass"><div class="metric-number" data-video-queue-count>0</div><div class="metric-label">Generation Queue</div></div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="panel glass"><div class="metric-number" data-audio-cooldown-status>Available</div><div class="metric-label">Audio Cooldown Status</div></div>
+        <div class="panel glass"><div class="metric-number" data-audio-downloads-count>0</div><div class="metric-label">Recent Audio Downloads</div></div>
+        <div class="panel glass"><div class="metric-number" data-audio-usage-summary>0</div><div class="metric-label">Generations Used This Cycle</div></div>
+      </section>
+
+      <section class="analytics-grid">
+        <div class="panel glass"><h3>Usage Breakdown</h3><canvas id="usage-chart" height="220"></canvas></div>
+        <div class="panel glass"><h3>Payment Snapshot</h3><canvas id="revenue-chart" height="220"></canvas></div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel glass"><h3>Notifications</h3><div data-notifications style="display:grid;gap:1rem;"></div></div>
+        <div style="display:grid;gap:1.25rem;">
+          <div class="panel glass"><h3>Recent Files</h3><div data-files style="display:grid;gap:1rem;"></div></div>
+          <div class="panel glass"><h3>Payment History</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Reference</th><th>Status</th><th>Amount</th><th>Date</th></tr></thead><tbody data-payments></tbody></table></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

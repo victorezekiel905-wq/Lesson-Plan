@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title>SwiftCipher Logo</title>
+  <desc>Stylized S monogram inside a gradient shield</desc>
+  <defs>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="55%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 6 108 22v33c0 29-18 53-44 67C38 108 20 84 20 55V22L64 6Z" fill="url(#shield)"/>
+  <path d="M83 36c-4-6-12-9-21-9-13 0-24 7-24 19 0 10 7 14 18 17l10 3c6 2 10 3 10 8 0 6-6 9-14 9-8 0-16-3-21-9l-8 9c7 8 18 12 30 12 16 0 28-8 28-22 0-11-7-16-19-19l-10-3c-6-2-9-3-9-7 0-5 5-8 12-8 7 0 13 2 17 7l9-7Z" fill="url(#glow)"/>
+</svg>

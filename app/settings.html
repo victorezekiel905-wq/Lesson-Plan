@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftCipher Settings</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../assets/js/settings.js"></script>
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell app-layout">
+    <aside class="sidebar glass sidebar-sticky">
+      <div class="logo-row"><img src="../assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></div>
+      <nav style="margin-top:1.5rem;display:grid;gap:.45rem;">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="lesson-plans.html">AI Lesson Plans</a>
+        <a href="timetables.html">AI Timetables</a>
+        <a href="videos.html">AI Video</a>
+        <a href="audios.html">AI Audio</a>
+        <a href="pricing.html">Pricing</a>
+        <a class="active" href="settings.html">Settings</a>
+      </nav>
+      <button class="btn btn-secondary" data-theme-toggle type="button" style="margin-top:1rem;"></button>
+    </aside>
+    <main style="display:grid;gap:1.25rem;">
+      <section class="topbar glass"><div class="badge">Account Settings</div><h1 style="font-size:2rem;margin:.65rem 0;">Profile, password and picture management.</h1></section>
+      <section class="panel glass">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <h3>Video Generation Usage</h3>
+          <div class="subtle" data-video-usage-summary>—</div>
+        </div>
+        <div class="table-wrap" style="margin-top:1rem;">
+          <table class="data-table">
+            <thead><tr><th>Prompt</th><th>Status</th><th>Created</th><th>Downloads</th><th></th></tr></thead>
+            <tbody data-video-history-table></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <h3>Audio Generation Usage</h3>
+          <div class="subtle" data-audio-usage-summary>—</div>
+        </div>
+        <div class="table-wrap" style="margin-top:1rem;">
+          <table class="data-table">
+            <thead><tr><th>Source Text</th><th>Status</th><th>Created</th><th>Downloads</th><th></th></tr></thead>
+            <tbody data-audio-history-table></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="generator-grid">
+        <form id="profile-form" class="panel glass" style="display:grid;gap:1rem;">
+          <h3>Update Profile</h3>
+          <input class="input" id="full-name" name="full_name" placeholder="Full name" required />
+          <input class="input" id="school-name" name="school_name" placeholder="School name" required />
+          <input class="input" id="phone-number" name="phone_number" placeholder="Phone number" />
+          <button class="btn btn-primary" type="submit">Save Profile</button>
+        </form>
+        <div style="display:grid;gap:1.25rem;">
+          <form id="avatar-form" class="panel glass" style="display:grid;gap:1rem;">
+            <h3>Upload Profile Picture</h3>
+            <input id="avatar-file" type="file" accept="image/*" />
+            <button class="btn btn-secondary" type="submit">Upload Picture</button>
+          </form>
+          <form id="password-form" class="panel glass" style="display:grid;gap:1rem;">
+            <h3>Change Password</h3>
+            <input class="input" name="password" type="password" placeholder="New password" minlength="8" required />
+            <button class="btn btn-secondary" type="submit">Update Password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftCipher Pricing</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../assets/js/pricing.js"></script>
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell" style="display:grid;gap:1.25rem;">
+    <section class="topbar glass" style="display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <div><div class="logo-row"><img src="../assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></div><div class="subtle" style="margin-top:.5rem;">Simple plans for uninterrupted teacher planning</div></div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;"><button class="btn btn-secondary" data-theme-toggle type="button"></button><a class="btn btn-secondary" href="dashboard.html">Dashboard</a></div>
+    </section>
+    <section class="reveal" style="text-align:center;max-width:760px;margin:0 auto;">
+      <div class="badge">Affordable upgrades</div>
+      <h1 class="section-title">Choose a plan that fits your school calendar and budget.</h1>
+      <p class="section-copy">Start free, explore the platform, then upgrade only when you need unlimited generation, premium exports and uninterrupted support for your team.</p>
+    </section>
+    <section class="pricing-grid" data-pricing-list></section>
+  </div>
+</body>
+</html>

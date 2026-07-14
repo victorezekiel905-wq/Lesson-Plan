@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SwiftCipher helps teachers and schools create high-quality lesson plans and conflict-free timetables faster, with a free plan to get started." />
+  <meta name="keywords" content="AI lesson plan generator, school timetable generator, teacher planning software, education software Nigeria" />
+  <meta property="og:title" content="SwiftCipher — AI Lesson Plans & School Timetables" />
+  <meta property="og:description" content="Reduce teacher stress with premium AI lesson plans and school timetables." />
+  <meta property="og:type" content="website" />
+  <title>SwiftCipher — AI Lesson Plan & School Timetable Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="nav-shell">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-row"><img src="assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta-row">
+        <button class="btn btn-secondary" data-theme-toggle type="button" aria-label="Toggle theme"></button>
+        <a class="btn btn-secondary" href="app/auth.html" data-auth-link>Login</a>
+        <a class="btn btn-primary hidden" href="app/dashboard.html" data-dashboard-link>Open Dashboard</a>
+        <button class="mobile-nav-toggle" type="button" aria-label="Menu" data-mobile-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile drawer (CSS-only via [hidden] + JS toggle) -->
+  <div class="mobile-nav-drawer" data-mobile-nav-drawer hidden>
+    <a href="#features">Features</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="section-shell" style="padding:clamp(2rem,4vw,4rem) clamp(1rem,2vw,1.75rem) clamp(2rem,3vw,3rem);">
+      <div class="iso-grid" style="grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 4rem);">
+        <div class="reveal stack-md">
+          <div class="badge">For Teachers • For Schools • Free to start</div>
+          <h1 class="section-title">Plan lessons. <span style="color:var(--orange);">Build timetables.</span> Get back to teaching.</h1>
+          <p class="section-subtitle">SwiftCipher turns curriculum notes, classes and teacher availability into polished lesson plans and clash-free school timetables — without cutting quality.</p>
+          <div class="row-flex" style="margin-top:1.5rem;">
+            <a class="btn btn-primary" href="app/auth.html">Start free →</a>
+            <a class="btn btn-secondary" href="#pricing">See pricing</a>
+          </div>
+          <div class="row-flex" style="margin-top:1.25rem;gap:.85rem;">
+            <div class="hero-meta"><strong>3 + 3</strong><span>Free plans &amp; timetables</span></div>
+            <span class="hero-dot" aria-hidden="true"></span>
+            <div class="hero-meta"><strong>No card</strong><span>Required to begin</span></div>
+            <span class="hero-dot" aria-hidden="true"></span>
+            <div class="hero-meta"><strong>Your brand</strong><span>Stays on every export</span></div>
+          </div>
+        </div>
+        <!-- Hero illustration -->
+        <div class="hero-illustration reveal" aria-hidden="true">
+          <img src="assets/img/illustrations/hero-banner.svg" alt="" style="width:100%;height:auto;display:block;border-radius:var(--r-xl);" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURE GRID (isometric cards) ============ -->
+    <section id="features" class="section-shell section-anchor" style="padding-top:clamp(2rem,3vw,3rem);">
+      <div class="reveal eyebrow-center">
+        <span class="badge">What You Get</span>
+        <h2 class="section-title" style="max-width:34ch;margin:1rem auto 0;">Two premium workflows. One calm platform.</h2>
+      </div>
+      <div class="feature-grid" style="margin-top:2rem;">
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h7"/></svg></span>
+          <h3>AI Lesson Plans</h3>
+          <p class="subtle">Curriculum-aware drafts you can still edit, export and brand.</p>
+        </article>
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v16M16 4v16"/></svg></span>
+          <h3>AI Timetables</h3>
+          <p class="subtle">Clash-aware scheduling with drag-and-drop refinement.</p>
+        </article>
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2" ry="2"/><path d="m22 8-6 4 6 4V8Z"/></svg></span>
+          <h3>Video Generator</h3>
+          <p class="subtle">Turn a prompt into a classroom-ready video, ready to preview and export.</p>
+        </article>
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
+          <h3>Audio Generator</h3>
+          <p class="subtle">Turn any document into classroom-ready narration, ready to preview and export.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="section-shell section-anchor" style="padding-top:clamp(2rem,4vw,4rem);">
+      <div class="reveal eyebrow-center">
+        <span class="badge">Workflow</span>
+        <h2 class="section-title" style="margin:1rem auto 0;max-width:40ch;">From blank screen to classroom-ready in four moves.</h2>
+      </div>
+      <div class="feature-grid" style="margin-top:2rem;">
+        <article class="panel reveal stack-sm">
+          <div class="row-flex" style="gap:.75rem;flex-wrap:wrap;"><span class="iso-step">01</span><h3 style="flex-basis:100%;">Lesson Plan Flow</h3></div>
+          <p class="subtle">Enter subject, topic, class, duration and objectives. SwiftCipher drafts it.</p>
+        </article>
+        <article class="panel reveal stack-sm">
+          <div class="row-flex" style="gap:.75rem;flex-wrap:wrap;"><span class="iso-step">02</span><h3 style="flex-basis:100%;">Timetable Flow</h3></div>
+          <p class="subtle">Add classes, teachers and periods. We generate clash-free schedules.</p>
+        </article>
+        <article class="panel reveal stack-sm">
+          <div class="row-flex" style="gap:.75rem;flex-wrap:wrap;"><span class="iso-step">03</span><h3 style="flex-basis:100%;">Edit Visually</h3></div>
+          <p class="subtle">Drag entries between cells. Keep your tone, your format.</p>
+        </article>
+        <article class="panel reveal stack-sm">
+          <div class="row-flex" style="gap:.75rem;flex-wrap:wrap;"><span class="iso-step">04</span><h3 style="flex-basis:100%;">Export Anywhere</h3></div>
+          <p class="subtle">PDF, DOCX or print — branded and ready to share.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="pricing" class="section-shell section-anchor" style="padding-top:clamp(2rem,4vw,4rem);">
+      <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto 2rem;">
+        <span class="badge">Pricing</span>
+        <h2 class="section-title" style="margin:1rem auto 0;max-width:22ch;">Built for school budgets.</h2>
+        <p class="section-subtitle" style="margin:1rem auto 0;">Start with 3 free lesson plans, 3 free timetables and 1 free AI video. Upgrade only when your team is ready.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="pricing-card reveal">
+          <h3>Starter</h3>
+          <div class="pricing-price">₦3,000<span class="suffix"> / month</span></div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited lesson plans</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited timetables</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>PDF &amp; DOCX exports</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Premium templates</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>AI video generation</li>
+          </ul>
+          <a class="btn btn-secondary" href="app/pricing.html">Choose Starter</a>
+        </article>
+        <article class="pricing-card popular reveal">
+          <span class="pricing-popular-tag">Most popular</span>
+          <h3>Professional</h3>
+          <div class="pricing-price">₦8,000<span class="suffix"> / 3 months</span></div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Starter</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Save ₦1,000</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Priority support</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Team onboarding</li>
+          </ul>
+          <a class="btn btn-primary" href="app/pricing.html">Choose Professional</a>
+        </article>
+        <article class="pricing-card reveal">
+          <h3>Business</h3>
+          <div class="pricing-price">₦14,000<span class="suffix"> / 6 months</span></div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Pro</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Save ₦4,000</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Bulk exports</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>School branding kit</li>
+          </ul>
+          <a class="btn btn-secondary" href="app/pricing.html">Choose Business</a>
+        </article>
+        <article class="pricing-card reveal">
+          <h3>Enterprise</h3>
+          <div class="pricing-price">₦25,000<span class="suffix"> / year</span></div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Business</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Save ₦11,000</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Dedicated success manager</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Multi-school accounts</li>
+          </ul>
+          <a class="btn btn-secondary" href="app/pricing.html">Choose Enterprise</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ WHY TEACHERS CHOOSE ============ -->
+    <section class="section-shell" style="padding-top:clamp(2rem,4vw,4rem);">
+      <div class="reveal eyebrow-center" style="margin-bottom:2rem;">
+        <span class="badge">Why SwiftCipher</span>
+        <h2 class="section-title" style="margin:1rem auto 0;max-width:60ch;font-size:clamp(1.35rem, 1.1vw + 1rem, 2rem);">Less planning pressure. Same quality. Cleaner timetables.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <h3>Faster planning</h3>
+          <p class="subtle">Teachers keep their voice while getting a faster start on structure and assessment.</p>
+        </article>
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+          <h3>Polished exports</h3>
+          <p class="subtle">Lesson plans and timetables are branded, formatted and ready to share.</p>
+        </article>
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17h9M3 7h.01M3 17h.01"/><rect x="6" y="3" width="12" height="18" rx="2"/></svg></span>
+          <h3>Clash-free schedules</h3>
+          <p class="subtle">Collect availability first. Fix clashes visually. Stop the email back-and-forth.</p>
+        </article>
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2" ry="2"/><path d="m22 8-6 4 6 4V8Z"/></svg></span>
+          <h3>Video generator</h3>
+          <p class="subtle">Turn a prompt into a classroom-ready video in minutes — no editing needed.</p>
+        </article>
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
+          <h3>Audio generator</h3>
+          <p class="subtle">Turn any document into classroom-ready narration your students can listen to.</p>
+        </article>
+        <article class="iso-card reveal">
+          <span class="iso-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 9l7-7 7 7M5 15l7 7 7-7"/></svg></span>
+          <h3>Start Free</h3>
+          <p class="subtle">3 lesson plans + 3 timetables before you ever pay.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section-shell section-anchor" style="padding-top:clamp(2rem,4vw,4rem);">
+      <div class="reveal" style="text-align:center;">
+        <span class="badge">FAQ</span>
+        <h2 class="section-title" style="margin:1rem auto 0;max-width:24ch;">Quick answers.</h2>
+      </div>
+      <div class="feature-grid faq-grid" style="margin-top:2rem;">
+        <details class="panel reveal faq-item">
+          <summary class="faq-question">What does SwiftCipher help teachers do?</summary>
+          <p class="subtle faq-answer">Create detailed lesson plans faster and build clean, clash-free timetables.</p>
+        </details>
+        <details class="panel reveal faq-item">
+          <summary class="faq-question">How does the free plan work?</summary>
+          <p class="subtle faq-answer">Every account gets 3 free lesson plans and 3 free timetables. No card required.</p>
+        </details>
+        <details class="panel reveal faq-item">
+          <summary class="faq-question">Can we keep our school branding?</summary>
+          <p class="subtle faq-answer">Yes — your identity, templates and preferred format stay intact on exports.</p>
+        </details>
+        <details class="panel reveal faq-item">
+          <summary class="faq-question">Is teacher input easy to collect?</summary>
+          <p class="subtle faq-answer">Share a link. Teachers send subjects, classes and availability from a simple form.</p>
+        </details>
+        <details class="panel reveal faq-item">
+          <summary class="faq-question">How does AI video generation work?</summary>
+          <p class="subtle faq-answer">Describe a topic and duration. SwiftCipher generates a narrated, classroom-ready video you can preview and download.</p>
+        </details>
+        <details class="panel reveal faq-item">
+          <summary class="faq-question">Is video generation included in the free plan?</summary>
+          <p class="subtle faq-answer">Yes — every account includes 1 free AI video generation before you need to upgrade.</p>
+        </details>
+        <details class="panel reveal faq-item">
+          <summary class="faq-question">How does AI audio generation work?</summary>
+          <p class="subtle faq-answer">Upload a document or enter text, choose a voice, and SwiftCipher narrates it as classroom-ready audio.</p>
+        </details>
+        <details class="panel reveal faq-item">
+          <summary class="faq-question">Is audio generation included in the free plan?</summary>
+          <p class="subtle faq-answer">Yes — every account includes 1 free AI audio generation before you need to upgrade.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section-shell section-anchor" style="padding-top:clamp(2rem,4vw,4rem);padding-bottom:clamp(2rem,4vw,4rem);">
+      <div class="iso-grid" style="grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 3vw, 2.5rem);">
+        <div class="panel reveal stack-md">
+          <span class="badge">Get in touch</span>
+          <h2 style="font-size:var(--fs-h1);">Get in Touch with Our Team</h2>
+          <p class="section-subtitle">Tell us about your school. We respond within one school day.</p>
+          <div class="contact-card-grid" style="margin-top:.5rem;">
+            <a class="contact-card" href="mailto:admin@swiftcipher.org">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg></span>
+              <span><strong>admin@swiftcipher.org</strong></span>
+            </a>
+            <a class="contact-card" href="mailto:info@swiftcipher.org">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg></span>
+              <span><strong>info@swiftcipher.org</strong></span>
+            </a>
+            <a class="contact-card" href="tel:08166470416">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><strong>Phone</strong><small>0816 647 0416</small></span>
+            </a>
+          </div>
+        </div>
+        <form id="contact-form" class="panel reveal stack-md" action="mailto:admin@swiftcipher.org" method="post" enctype="text/plain">
+          <h3>Send a message</h3>
+          <input class="input" name="name" placeholder="Your name" required />
+          <input class="input" name="email" type="email" placeholder="Work email" required />
+          <input class="input" name="school" placeholder="School name" required />
+          <textarea class="textarea" name="message" placeholder="What can we help with?" required></textarea>
+          <div class="row-flex">
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <a class="btn btn-secondary" href="mailto:admin@swiftcipher.org">Email admin directly</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section-shell" style="padding-bottom:clamp(2rem,4vw,3rem);">
+    <div class="panel footer-grid">
+      <div class="stack-sm">
+        <a href="index.html" class="logo-row"><img src="assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></a>
+        <p class="subtle" style="max-width:32ch;">Helping teachers plan with less stress, better value and school-ready results.</p>
+      </div>
+      <div class="stack-sm"><strong>Platform</strong><a href="app/dashboard.html">Dashboard</a><a href="app/lesson-plans.html">Lesson Plans</a><a href="app/timetables.html">Timetables</a></div>
+      <div class="stack-sm"><strong>Access</strong><a href="app/auth.html">Login / Register</a><a href="app/pricing.html">Pricing</a><a href="#faq">FAQ</a></div>
+      <div class="stack-sm"><strong>Contact</strong><a href="mailto:admin@swiftcipher.org">admin@swiftcipher.org</a><a href="mailto:info@swiftcipher.org">info@swiftcipher.org</a><a href="tel:08166470416">0816 647 0416</a></div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { invokeFunction } from 'assets/js/supabase-client.js';
+    import { toast } from 'assets/js/ui.js';
+
+    // Contact form — try the Supabase function, fall back to mailto (mailto is wired in markup)
+    document.getElementById('contact-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const payload = Object.fromEntries(new FormData(form).entries());
+      const subject = encodeURIComponent('SwiftCipher — ' + (payload.school || 'New enquiry'));
+      const body = encodeURIComponent(
+        'Name: ' + (payload.name || '') + '\n' +
+        'Email: ' + (payload.email || '') + '\n' +
+        'School: ' + (payload.school || '') + '\n\n' +
+        'Message:\n' + (payload.message || '')
+      );
+      const mailto = 'mailto:admin@swiftcipher.org?subject=' + subject + '&body=' + body;
+      try {
+        await invokeFunction('contact-form', payload);
+        toast('Message sent successfully.');
+        form.reset();
+      } catch (error) {
+        // Open default mail client — admin@swiftcipher.org as destination
+        window.location.href = mailto;
+        toast('Opening your email app to send to admin@swiftcipher.org.', 'info');
+      }
+    });
+
+    // Mobile nav drawer
+    const drawer = document.querySelector('[data-mobile-nav-drawer]');
+    const drawerToggle = document.querySelector('[data-mobile-nav-toggle]');
+    drawerToggle?.addEventListener('click', () => {
+      if (!drawer) return;
+      drawer.hidden = !drawer.hidden;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftCipher Auth</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../assets/js/auth.js"></script>
+</head>
+<body>
+  <div class="auth-shell">
+    <section class="auth-pane" style="display:flex;align-items:center;justify-content:center;">
+      <div style="max-width:520px;">
+        <div class="logo-row"><img src="../assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></div>
+        <div class="badge" style="margin-top:1rem;">Teacher access • School access • Friendly onboarding</div>
+        <h1 class="section-title" style="margin-top:1rem;">Access your planning workspace without the stress.</h1>
+        <p class="section-copy">Register for 3 free lesson plans and 3 free timetables, no card required. Upgrade only when your school needs unlimited generation and premium export tools.</p>
+        <div class="timeline-strip" style="margin-top:1.5rem;">
+          <div class="card"><strong>Register</strong><div class="subtle">Create your staff account in minutes</div></div>
+          <div class="card"><strong>Login</strong><div class="subtle">Return to your planning workspace anytime</div></div>
+          <div class="card"><strong>Reset</strong><div class="subtle">Recover access quickly when needed</div></div>
+        </div>
+        <div class="card" style="margin-top:1.25rem;">
+          <strong>Need help before signing in?</strong>
+          <div class="subtle" style="margin-top:.4rem;">admin@swiftcipher.org • info@swiftcipher.org • 0816 647 0416</div>
+        </div>
+      </div>
+    </section>
+    <section class="auth-pane" style="display:flex;align-items:center;justify-content:center;">
+      <div class="panel glass" style="width:min(100%,560px);">
+        <div data-config-warning class="notice hidden" style="margin-bottom:1rem;">Get in Touch with Our Team — admin@swiftcipher.org</div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+          <button class="tab-button active" data-auth-tab="login" type="button">Login</button>
+          <button class="tab-button" data-auth-tab="register" type="button">Register</button>
+          <button class="tab-button" data-auth-tab="forgot" type="button">Forgot Password</button>
+          <button class="tab-button" data-auth-tab="reset" type="button">Reset Password</button>
+        </div>
+        <div data-auth-panel="login">
+          <form id="login-form" style="display:grid;gap:1rem;">
+            <input class="input" name="email" type="email" placeholder="Email" required />
+            <input class="input" name="password" type="password" placeholder="Password" required />
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+          <button class="btn btn-secondary" id="google-signin" type="button" style="margin-top:1rem;width:100%;">Continue with Google</button>
+        </div>
+        <div data-auth-panel="register" class="hidden">
+          <form id="register-form" style="display:grid;gap:1rem;">
+            <input class="input" name="full_name" placeholder="Full name" required />
+            <input class="input" name="school_name" placeholder="School name" required />
+            <input class="input" name="email" type="email" placeholder="Email" required />
+            <input class="input" name="password" type="password" placeholder="Password" required minlength="8" />
+            <button class="btn btn-primary" type="submit">Create account</button>
+          </form>
+        </div>
+        <div data-auth-panel="forgot" class="hidden">
+          <form id="forgot-form" style="display:grid;gap:1rem;">
+            <input class="input" name="email" type="email" placeholder="Email" required />
+            <button class="btn btn-primary" type="submit">Send reset link</button>
+          </form>
+        </div>
+        <div data-auth-panel="reset" class="hidden">
+          <form id="reset-form" style="display:grid;gap:1rem;">
+            <input class="input" name="password" type="password" placeholder="New password" required minlength="8" />
+            <button class="btn btn-primary" type="submit">Update password</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

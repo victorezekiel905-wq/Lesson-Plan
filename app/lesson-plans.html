@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftCipher Lesson Plans</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../assets/js/lesson-plans.js"></script>
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell app-layout">
+    <aside class="sidebar glass sidebar-sticky">
+      <div class="logo-row"><img src="../assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></div>
+      <nav style="margin-top:1.5rem;display:grid;gap:.45rem;">
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="lesson-plans.html">AI Lesson Plans</a>
+        <a href="timetables.html">AI Timetables</a>
+        <a href="videos.html">AI Video</a>
+        <a href="audios.html">AI Audio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+      <div class="card" style="margin-top:1rem;"><div class="subtle">Current Plan</div><strong data-plan-banner>Free Plan</strong></div>
+      <button class="btn btn-secondary" data-theme-toggle type="button" style="margin-top:1rem;"></button>
+    </aside>
+    <main style="display:grid;gap:1.25rem;">
+      <section class="topbar glass">
+        <div class="badge">AI Lesson Plan Generator</div>
+        <h1 style="font-size:2rem;margin:.65rem 0;">Generate, edit and export curriculum-ready lesson plans.</h1>
+        <div data-free-limit class="notice hidden">Your free plan has ended. Upgrade to Premium to continue generating unlimited Lesson Plans and Timetables.</div>
+      </section>
+      <section class="generator-grid">
+        <form id="lesson-plan-form" class="panel glass" style="display:grid;gap:1rem;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+            <input class="input" name="subject" placeholder="Subject" required />
+            <input class="input" name="topic" placeholder="Topic" required />
+            <input class="input" name="class_name" placeholder="Class" required />
+            <input class="input" name="week" placeholder="Week" required />
+            <input class="input" name="term" placeholder="Term" required />
+            <input class="input" name="academic_session" placeholder="Academic Session" required />
+            <input class="input" name="lesson_duration" placeholder="Lesson Duration" required />
+            <select class="select" name="curriculum" required><option value="Nigerian">Nigerian</option><option value="Cambridge">Cambridge</option><option value="British">British</option><option value="American">American</option><option value="IB">IB</option><option value="Custom">Custom</option></select>
+            <input class="input" name="teacher_name" placeholder="Teacher Name" required />
+            <input class="input" name="school_name" placeholder="School Name" required />
+          </div>
+          <textarea class="textarea" name="custom_objectives" placeholder="Learning Objectives — one per line" required></textarea>
+          <textarea class="textarea" name="previous_knowledge" placeholder="Previous Knowledge" required></textarea>
+          <textarea class="textarea" name="teaching_method" placeholder="Teaching Method" required></textarea>
+          <textarea class="textarea" name="instructional_materials" placeholder="Instructional Materials" required></textarea>
+          <textarea class="textarea" name="curriculum_notes" placeholder="Curriculum Notes or Custom Requirements"></textarea>
+          <button class="btn btn-primary" type="submit">Generate Lesson Plan</button>
+        </form>
+        <div style="display:grid;gap:1.25rem;">
+          <section class="panel glass"><h3>Default Template Library</h3><div data-template-catalog class="template-grid"></div></section>
+          <section class="panel glass">
+            <h3>Upload Branded Template</h3>
+            <form id="template-upload-form" style="display:grid;gap:1rem;">
+              <div class="drop-zone"><input id="template-file" type="file" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required /></div>
+              <textarea class="textarea" id="template-mapping" placeholder='Optional JSON mapping for PDF fields or coordinate overlays'></textarea>
+              <button class="btn btn-secondary" type="submit">Upload Template</button>
+            </form>
+          </section>
+        </div>
+      </section>
+      <section class="panel glass"><h3>Generated Lesson Plans</h3><div data-plan-list style="display:grid;gap:1rem;"></div></section>
+    </main>
+  </div>
+
+  <div class="modal" id="plan-modal">
+    <div class="modal-card glass" style="width:min(100%,980px);display:grid;gap:1rem;">
+      <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;">
+        <input class="input" id="editor-plan-title" placeholder="Plan title" />
+        <button class="btn btn-secondary" id="close-plan-modal" type="button">Close</button>
+      </div>
+      <input type="hidden" id="editor-plan-id" />
+      <textarea class="textarea" id="editor-plan-content" style="min-height:420px;"></textarea>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="save-plan-editor" type="button">Save Changes</button>
+        <select class="select" id="plan-export-format" style="max-width:220px;"><option value="pdf">Export PDF</option><option value="docx">Export DOCX</option><option value="print">Print Version</option></select>
+        <button class="btn btn-secondary" id="request-plan-export" type="button">Generate Export</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

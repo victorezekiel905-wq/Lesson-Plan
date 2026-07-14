@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://swiftcipher.yourdomain.com/sitemap.xml

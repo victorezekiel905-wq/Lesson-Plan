@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>(function(){try{var t=localStorage.getItem("swiftcipher-theme");if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftCipher Super Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../assets/js/admin.js"></script>
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell app-layout">
+    <aside class="sidebar glass sidebar-sticky">
+      <div class="logo-row"><img src="../assets/img/logo.svg" alt="SwiftCipher logo" /><span>SwiftCipher</span></div>
+      <nav style="margin-top:1.5rem;display:grid;gap:.45rem;">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="lesson-plans.html">AI Lesson Plans</a>
+        <a href="timetables.html">AI Timetables</a>
+        <a href="videos.html">AI Video</a>
+        <a href="audios.html">AI Audio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="settings.html">Settings</a>
+        <a class="active" href="admin.html">Super Admin</a>
+      </nav>
+      <button class="btn btn-secondary" data-theme-toggle type="button" style="margin-top:1rem;"></button>
+    </aside>
+    <main style="display:grid;gap:1.25rem;">
+      <section class="topbar glass"><div class="badge">ROLE_SUPER_ADMIN</div><h1 style="font-size:2rem;margin:.65rem 0;">Platform operations, subscriptions and usage control.</h1></section>
+      <section class="stats-grid">
+        <div class="panel glass"><div class="metric-number" data-admin-revenue>₦0</div><div class="metric-label">Revenue</div></div>
+        <div class="panel glass"><div class="metric-number" data-admin-subs>0</div><div class="metric-label">Active Subscriptions</div></div>
+        <div class="panel glass"><div class="metric-number" data-admin-usage>0</div><div class="metric-label">AI Usage Events</div></div>
+      </section>
+      <section class="panel glass"><h3>Users</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Credits</th><th>Actions</th></tr></thead><tbody data-admin-users></tbody></table></div></section>
+      <section class="panel glass"><h3>Payments</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Reference</th><th>Status</th><th>Amount</th><th>Date</th></tr></thead><tbody data-admin-payments></tbody></table></div></section>
+
+      <section class="panel glass">
+        <h3>AI Video Generation — Provider Settings</h3>
+        <p class="subtle">Configure the external video API. Keys and tokens are write-only: they are encrypted before storage and never shown again.</p>
+        <form id="video-api-settings-form" style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:1rem;">
+          <input class="input" name="provider_name" placeholder="Provider name (e.g. runway, pika, custom)" />
+          <input class="input" name="api_url" placeholder="API URL" />
+          <input class="input" name="api_key" placeholder="API Key — leave blank to keep current" type="password" />
+          <input class="input" name="bearer_token" placeholder="Bearer Token — leave blank to keep current" type="password" />
+          <input class="input" name="webhook_url" placeholder="Webhook URL (optional)" />
+          <input class="input" name="default_model" placeholder="Default model" />
+          <select class="select" name="default_resolution">
+            <option value="720p">720p</option>
+            <option value="1080p" selected>1080p</option>
+            <option value="4k">4K</option>
+          </select>
+          <input class="input" name="max_duration_seconds" type="number" min="1" max="300" value="300" placeholder="Max duration (seconds)" />
+          <input class="input" name="timeout_ms" type="number" value="60000" placeholder="Timeout (ms)" />
+          <input class="input" name="retry_attempts" type="number" value="2" placeholder="Retry attempts" />
+          <input class="input" name="polling_interval_seconds" type="number" value="6" placeholder="Polling interval (seconds)" />
+          <textarea class="textarea" name="custom_headers" placeholder='Custom headers JSON, e.g. {"X-Org-Id":"123"}'></textarea>
+          <div style="grid-column:1/-1;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="submit">Save Provider Settings</button>
+            <span class="subtle" data-video-api-key-status></span>
+            <span class="subtle" data-video-api-token-status></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel glass">
+        <h3>Video Generation Activity</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>Status</th><th>Provider</th><th>Duration</th><th>Created</th></tr></thead><tbody data-admin-video-jobs></tbody></table></div>
+      </section>
+
+      <section class="panel glass">
+        <h3>AI Text-to-Audio — Provider Settings</h3>
+        <p class="subtle">Configure each TTS provider independently. Admin can enable one, several, or all three. Keys/tokens are write-only: encrypted before storage and never shown again.</p>
+        <div data-audio-provider-forms style="display:grid;gap:1.5rem;margin-top:1rem;"></div>
+      </section>
+
+      <section class="panel glass">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <h3>AI Text-to-Audio — Manage Voices</h3>
+          <button class="btn btn-secondary" id="add-audio-voice-button" type="button">Add Voice</button>
+        </div>
+        <div class="table-wrap" style="margin-top:1rem;"><table class="data-table"><thead><tr><th>Provider</th><th>Voice ID</th><th>Gender</th><th>Accent</th><th>Label</th><th>Active</th><th></th></tr></thead><tbody data-admin-audio-voices></tbody></table></div>
+      </section>
+
+      <section class="panel glass">
+        <h3>Audio Generation Activity</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>Status</th><th>Provider</th><th>Format</th><th>Created</th></tr></thead><tbody data-admin-audio-jobs></tbody></table></div>
+      </section>
+      <section class="generator-grid">
+        <form id="announcement-form" class="panel glass" style="display:grid;gap:1rem;">
+          <h3>Announcements</h3>
+          <input class="input" name="title" placeholder="Title" required />
+          <textarea class="textarea" name="message" placeholder="Announcement body" required></textarea>
+          <button class="btn btn-primary" type="submit">Publish Announcement</button>
+        </form>
+        <div class="panel glass" style="display:grid;gap:1rem;">
+          <h3>Settings JSON</h3>
+          <textarea class="textarea" data-settings-form style="min-height:320px;"></textarea>
+          <button class="btn btn-secondary" id="settings-save" type="button">Save Settings</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
